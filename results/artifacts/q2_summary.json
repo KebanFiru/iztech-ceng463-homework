@@ -1,0 +1,47 @@
+{
+  "best_params": {
+    "Dummy (majority)": {
+      "clf__strategy": "most_frequent"
+    },
+    "Logistic Regression": {
+      "clf__C": 10,
+      "clf__class_weight": null
+    },
+    "Categorical NB": {
+      "clf__alpha": 0.01,
+      "pre__num__bin__n_bins": 8
+    },
+    "Gaussian NB (one-hot repr.)": {
+      "clf__var_smoothing": 3.0
+    },
+    "k-NN": {
+      "clf__n_neighbors": 51,
+      "clf__p": 2,
+      "clf__weights": "uniform"
+    }
+  },
+  "finalist": "Logistic Regression",
+  "oof_threshold": 0.4799999999999999,
+  "error_summary": {
+    "finalist": "Logistic Regression",
+    "n_val_errors": 286,
+    "n_FN": 173,
+    "n_FP": 113,
+    "FN_contract_share": {
+      "Month-to-month": 0.746,
+      "One year": 0.191,
+      "Two year": 0.064
+    },
+    "FP_contract_share": {
+      "Month-to-month": 0.991,
+      "One year": 0.009
+    },
+    "FN_median_tenure": 22.0,
+    "FP_median_tenure": 9.0,
+    "FP_fiber_share": 0.7876106194690266,
+    "FN_no_internet_or_dsl_share": 0.5722543352601156,
+    "FP_echeck_share": 0.6902654867256637,
+    "pchurn_FN_median": 0.2837743318844555,
+    "pchurn_FP_median": 0.6164135424586794
+  }
+}

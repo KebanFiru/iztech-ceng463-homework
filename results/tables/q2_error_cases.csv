@@ -1,0 +1,18 @@
+group,customerID,tenure,Contract,InternetService,PaymentMethod,MonthlyCharges,TechSupport,OnlineSecurity,y_true,p_churn,error
+confident FN,6323-AYBRX,59,Two year,No,Mailed check,19.35,No internet service,No internet service,1,0.003132534990794695,FN
+confident FN,7951-QKZPL,33,Two year,No,Mailed check,24.5,No internet service,No internet service,1,0.018632038924040268,FN
+confident FN,5906-CVLHP,45,One year,DSL,Credit card (automatic),54.15,Yes,No,1,0.028827015265686585,FN
+confident FN,9053-JZFKV,67,Two year,Fiber optic,Credit card (automatic),116.2,Yes,Yes,1,0.03554652790931039,FN
+confident FN,1555-DJEQW,70,Two year,Fiber optic,Bank transfer (automatic),114.2,Yes,Yes,1,0.0382107161267653,FN
+confident FN,4106-HADHQ,39,One year,DSL,Credit card (automatic),80.0,Yes,Yes,1,0.04205735423485504,FN
+confident FN,0866-QLSIR,34,One year,DSL,Mailed check,64.4,Yes,Yes,1,0.05615937822007951,FN
+confident FP,4912-PIGUY,1,Month-to-month,Fiber optic,Electronic check,84.6,No,No,0,0.812688485379283,FP
+confident FP,4847-TAJYI,6,Month-to-month,Fiber optic,Electronic check,89.35,No,No,0,0.8076617450610936,FP
+confident FP,4115-NZRKS,7,Month-to-month,Fiber optic,Electronic check,89.15,No,No,0,0.801735246042679,FP
+confident FP,4927-WWOOZ,2,Month-to-month,Fiber optic,Electronic check,91.45,No,No,0,0.7748685466505594,FP
+confident FP,3295-YVUSR,2,Month-to-month,Fiber optic,Mailed check,72.6,No,No,0,0.7574731750528029,FP
+confident FP,4090-KPJIP,3,Month-to-month,Fiber optic,Electronic check,74.95,No,No,0,0.7527095885939026,FP
+confident FP,3318-NMQXL,3,Month-to-month,Fiber optic,Electronic check,92.0,No,No,0,0.7507932188269388,FP
+borderline,1589-AGTLK,3,Month-to-month,DSL,Electronic check,45.35,No,No,1,0.49907250680479986,FN
+borderline,8020-BWHYL,15,Month-to-month,Fiber optic,Credit card (automatic),75.3,No,No,1,0.49823857435594604,FN
+borderline,7404-JLKQG,3,Month-to-month,DSL,Electronic check,57.55,No,No,0,0.5022938492667979,FP

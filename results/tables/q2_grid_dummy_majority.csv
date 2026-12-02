@@ -1,0 +1,2 @@
+strategy,mean_train_f1_macro,mean_test_f1_macro,std_test_f1_macro,mean_test_accuracy,mean_test_roc_auc,rank_test_f1_macro
+most_frequent,0.42352298817543554,0.42352294791147693,0.00015737839259855058,0.7346745562130177,0.5,1

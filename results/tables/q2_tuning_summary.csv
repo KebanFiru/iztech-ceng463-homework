@@ -1,0 +1,6 @@
+model,best_params,cv_macro_f1,cv_macro_f1_std,grid_size,search_seconds
+Dummy (majority),{'strategy': 'most_frequent'},0.42352294791147693,0.00015737839259855058,1,1.4815994660002616
+Logistic Regression,"{'C': 10, 'class_weight': None}",0.7453780223134097,0.016744964139833993,12,3.88412818300003
+Categorical NB,"{'alpha': 0.01, 'n_bins': 8}",0.712876488451094,0.008173481041479377,20,3.6134698039995783
+Gaussian NB (one-hot repr.),{'var_smoothing': 3.0},0.7164844662104234,0.007380793048641589,9,1.784729549000076
+k-NN,"{'n_neighbors': 51, 'p': 2, 'weights': 'uniform'}",0.7420529035844995,0.01010555769073473,36,26.63548706200072
