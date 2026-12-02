@@ -1,0 +1,32 @@
+[Runtime]
+Container: Docker
+Base image: python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+Python: 3.13.18
+OS: Debian GNU/Linux 13 (trixie)
+Kernel: Linux 7.3.6-100.fc43.x86_64 (x86_64)
+CPU: 13th Gen Intel(R) Core(TM) i7-13620H
+Logical cores: 16 (usable: 16)
+RAM: 15.2 GiB
+GPU: none visible to this run (not used by any script)
+
+[Host]
+Machine: ASUSTeK COMPUTER INC. ASUS TUF Gaming F15 FX507VU_FX507VU
+Host OS: Fedora Linux 43 (KDE Plasma Desktop Edition)
+Host kernel: Linux 7.3.6-100.fc43.x86_64
+Host GPU: Intel Corporation Raptor Lake-P [UHD Graphics] (rev 04);NVIDIA Corporation AD107M [GeForce RTX 4050 Max-Q / Mobile] (rev a1)
+Docker version: 29.10.1
+
+[Packages]
+numpy: 2.5.3
+pandas: 3.0.5
+scipy: 1.18.1
+scikit-learn: 1.9.1
+matplotlib: 3.11.2
+
+[Settings]
+n_jobs: 2
+Global seed: 463
+Native thread pools (library defaults, not overridden):
+  openblas (blas, libscipy_openblas-5f890258.so): 16 threads
+  openblas (blas, libscipy_openblas64_-f48b354e.so): 16 threads
+  openmp (openmp, libgomp-e985bcbb.so.1.0.0): 16 threads
