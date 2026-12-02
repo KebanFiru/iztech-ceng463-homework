@@ -1,0 +1,9 @@
+step,seconds
+download_data.py,6.3
+q1_data.py,29.4
+q2_classification.py,42.4
+q3_regression.py,207.2
+q4_trees.py,478.3
+q5_selection.py,122.8
+q5_final_test.py,16.8
+total,903.2
