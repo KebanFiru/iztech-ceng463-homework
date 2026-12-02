@@ -1,0 +1,18 @@
+.git
+.venv
+venv
+env
+**/__pycache__
+**/*.py[cod]
+*.zip
+.env
+.vscode
+.idea
+
+# Mounted as volumes at run time
+data/*
+results/*
+results_before_docker
+
+# Report is not needed to run the experiments
+report

@@ -1,0 +1,36 @@
+# Datasets: not stored in Git; fetched by src/download_data.py (checksum-verified)
+data/*
+!data/.gitkeep
+
+# Report: submitted separately, not stored in Git
+report/
+
+# Run logs written by run_all.sh
+results/logs_*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local comparison backup made during the Docker reproduction
+results_before_docker/
+
+# Submission archives (uploaded to Teams, not to Git)
+*.zip
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env

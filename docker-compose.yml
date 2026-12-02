@@ -1,0 +1,17 @@
+# Use ./run_docker.sh: it fills in the host details below and then calls Compose.
+services:
+  midterm:
+    build: .
+    image: ceng463-midterm
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      HOST_OS: "${HOST_OS:-not provided}"
+      HOST_KERNEL: "${HOST_KERNEL:-not provided}"
+      HOST_MACHINE: "${HOST_MACHINE:-not provided}"
+      HOST_GPU: "${HOST_GPU:-not provided}"
+      DOCKER_VERSION: "${DOCKER_VERSION:-not provided}"
+      BASE_IMAGE: "${BASE_IMAGE:-not provided}"
+    volumes:
+      # :z relabels the folders so SELinux hosts allow the container to write
+      - ./data:/app/data:z
+      - ./results:/app/results:z
