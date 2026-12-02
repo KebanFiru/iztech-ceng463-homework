@@ -1,0 +1,11 @@
+column,type,missing,unique,min,median,max,iqr_outliers
+longitude,numeric,0,844,-124.35,-118.49,-114.31,0.0
+latitude,numeric,0,862,32.54,34.26,41.95,0.0
+housing_median_age,numeric,0,52,1.0,29.0,52.0,0.0
+total_rooms,numeric,0,5926,2.0,2127.0,39320.0,1287.0
+total_bedrooms,numeric,207,1923,1.0,435.0,6445.0,1271.0
+population,numeric,0,3888,3.0,1166.0,35682.0,1196.0
+households,numeric,0,1815,1.0,409.0,6082.0,1220.0
+median_income,numeric,0,12928,0.4999,3.5347999999999997,15.0001,681.0
+ocean_proximity,categorical,0,5,,,,
+median_house_value,numeric,0,3842,14999.0,179700.0,500001.0,1071.0
