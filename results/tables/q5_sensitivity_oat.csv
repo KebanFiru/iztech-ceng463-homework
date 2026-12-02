@@ -1,0 +1,25 @@
+criterion,weight_factor,new_weight,winner,runner_up,margin
+performance,0.0,0.0,Categorical NB,k-NN,0.054970938629760435
+performance,0.5,0.25,k-NN,Logistic Regression,0.008702189031904006
+performance,1.5,0.5,Logistic Regression,k-NN,0.037728927653580935
+performance,2.0,0.5714285714285714,Logistic Regression,k-NN,0.05099496099229073
+stability,0.0,0.0,Logistic Regression,k-NN,0.06296853985162976
+stability,0.5,0.05263157894736842,Logistic Regression,k-NN,0.03990956149781766
+stability,1.5,0.14285714285714288,Logistic Regression,k-NN,0.00037988431985402915
+stability,2.0,0.18181818181818182,k-NN,Logistic Regression,0.016689749006993937
+robustness,0.0,0.0,Logistic Regression,k-NN,0.2739456012172
+robustness,0.5,0.11111111111111112,Logistic Regression,k-NN,0.13239608997397045
+robustness,1.5,0.27272727272727276,k-NN,Logistic Regression,0.07349410819799984
+robustness,2.0,0.3333333333333333,k-NN,Logistic Regression,0.15070293251248845
+interpretability,0.0,0.0,k-NN,Logistic Regression,0.15393355178889767
+interpretability,0.5,0.08108108108108109,k-NN,Logistic Regression,0.06037137191414921
+interpretability,1.5,0.20930232558139533,Logistic Regression,k-NN,0.08758742416684828
+interpretability,2.0,0.26086956521739124,Logistic Regression,k-NN,0.14709259215594506
+cost,0.0,0.0,k-NN,Logistic Regression,0.01142082274632783
+cost,0.5,0.05263157894736842,Logistic Regression,k-NN,0.004672495004048205
+cost,1.5,0.14285714285714288,Logistic Regression,k-NN,0.03226103971897887
+cost,2.0,0.18181818181818182,Logistic Regression,k-NN,0.044174274936789715
+implementation,0.0,0.0,k-NN,Logistic Regression,0.006151072653263867
+implementation,0.5,0.025641025641025644,Logistic Regression,k-NN,0.006827159978864739
+implementation,1.5,0.0731707317073171,Logistic Regression,k-NN,0.030884371687200596
+implementation,2.0,0.09523809523809523,Logistic Regression,k-NN,0.042053791408927954

@@ -1,0 +1,9 @@
+{
+  "selected": "Logistic Regression",
+  "test_macro_f1_ci95": [
+    0.6933257505546662,
+    0.7489537807739394
+  ],
+  "n_test": 1409,
+  "test_churn_rate": 0.2654364797728886
+}

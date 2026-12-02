@@ -1,0 +1,88 @@
+{
+  "frozen_at_utc": "2026-12-02T19:52:39.869209+00:00",
+  "seed": 463,
+  "fit_data": "TRAIN partition only (4,225 rows); identical pipelines to Q2/Q4",
+  "candidates": {
+    "Logistic Regression": {
+      "pipeline": "Pipeline(steps=[('pre',\n                 ColumnTransformer(transformers=[('num',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='median')),\n                                                                  ('scale',\n                                                                   StandardScaler())]),\n                                                  ['tenure', 'MonthlyCharges',\n                                                   'TotalCharges']),\n                                                 ('cat',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='most_frequent')),\n                                                                  ('onehot',\n                                                                   OneHotEncoder(handle_unknown='ignore',\n                                                                                 sparse_output=False))]),\n                                                  ['gender', 'SeniorCitizen',\n                                                   'Partner', 'Dependents',\n                                                   'PhoneService',\n                                                   'MultipleLines',\n                                                   'InternetService',\n                                                   'OnlineSecurity',\n                                                   'OnlineBackup',\n                                                   'DeviceProtection',\n                                                   'TechSupport', 'StreamingTV',\n                                                   'StreamingMovies',\n                                                   'Contract',\n                                                   'PaperlessBilling',\n                                                   'PaymentMethod'])],\n                                   verbose_feature_names_out=False)),\n                ('clf', LogisticRegression(C=10, max_iter=5000))])"
+    },
+    "Categorical NB": {
+      "pipeline": "Pipeline(steps=[('pre',\n                 ColumnTransformer(transformers=[('num',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='median')),\n                                                                  ('bin',\n                                                                   KBinsDiscretizer(encode='ordinal',\n                                                                                    n_bins=8))]),\n                                                  ['tenure', 'MonthlyCharges',\n                                                   'TotalCharges']),\n                                                 ('cat',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='most_frequent')),\n                                                                  ('ord',\n                                                                   OrdinalEncoder(handle_unknown='use_encoded_value',\n                                                                                  unknown_value=-1))]),\n                                                  ['gender', 'SeniorCitizen',\n                                                   'Partner', 'Dependents',\n                                                   'PhoneService',\n                                                   'MultipleLines',\n                                                   'InternetService',\n                                                   'OnlineSecurity',\n                                                   'OnlineBackup',\n                                                   'DeviceProtection',\n                                                   'TechSupport', 'StreamingTV',\n                                                   'StreamingMovies',\n                                                   'Contract',\n                                                   'PaperlessBilling',\n                                                   'PaymentMethod'])],\n                                   verbose_feature_names_out=False)),\n                ('shift', ShiftNonNegative()),\n                ('clf', CategoricalNB(alpha=0.01))])"
+    },
+    "k-NN": {
+      "pipeline": "Pipeline(steps=[('pre',\n                 ColumnTransformer(transformers=[('num',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='median')),\n                                                                  ('scale',\n                                                                   StandardScaler())]),\n                                                  ['tenure', 'MonthlyCharges',\n                                                   'TotalCharges']),\n                                                 ('cat',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='most_frequent')),\n                                                                  ('onehot',\n                                                                   OneHotEncoder(handle_unknown='ignore',\n                                                                                 sparse_output=False))]),\n                                                  ['gender', 'SeniorCitizen',\n                                                   'Partner', 'Dependents',\n                                                   'PhoneService',\n                                                   'MultipleLines',\n                                                   'InternetService',\n                                                   'OnlineSecurity',\n                                                   'OnlineBackup',\n                                                   'DeviceProtection',\n                                                   'TechSupport', 'StreamingTV',\n                                                   'StreamingMovies',\n                                                   'Contract',\n                                                   'PaperlessBilling',\n                                                   'PaymentMethod'])],\n                                   verbose_feature_names_out=False)),\n                ('clf', KNeighborsClassifier(n_neighbors=51))])"
+    },
+    "Decision Tree": {
+      "pipeline": "Pipeline(steps=[('pre',\n                 ColumnTransformer(transformers=[('num',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='median'))]),\n                                                  ['tenure', 'MonthlyCharges',\n                                                   'TotalCharges']),\n                                                 ('cat',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='most_frequent')),\n                                                                  ('ord',\n                                                                   OrdinalEncoder(handle_unknown='use_encoded_value',\n                                                                                  unknown_value=-1))]),\n                                                  ['gender', 'SeniorCitizen',\n                                                   'Partner', 'Dependents',\n                                                   'PhoneService',\n                                                   'MultipleLines',\n                                                   'InternetService',\n                                                   'OnlineSecurity',\n                                                   'OnlineBackup',\n                                                   'DeviceProtection',\n                                                   'TechSupport', 'StreamingTV',\n                                                   'StreamingMovies',\n                                                   'Contract',\n                                                   'PaperlessBilling',\n                                                   'PaymentMethod'])],\n                                   verbose_feature_names_out=False)),\n                ('clf',\n                 DecisionTreeClassifier(criterion='entropy', max_depth=8,\n                                        min_samples_leaf=20,\n                                        random_state=463))])"
+    },
+    "Random Forest": {
+      "pipeline": "Pipeline(steps=[('pre',\n                 ColumnTransformer(transformers=[('num',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='median'))]),\n                                                  ['tenure', 'MonthlyCharges',\n                                                   'TotalCharges']),\n                                                 ('cat',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='most_frequent')),\n                                                                  ('ord',\n                                                                   OrdinalEncoder(handle_unknown='use_encoded_value',\n                                                                                  unknown_value=-1))]),\n                                                  ['gender', 'SeniorCitizen',\n                                                   'Partner', 'Dependents',\n                                                   'PhoneService',\n                                                   'MultipleLines',\n                                                   'InternetService',\n                                                   'OnlineSecurity',\n                                                   'OnlineBackup',\n                                                   'DeviceProtection',\n                                                   'TechSupport', 'StreamingTV',\n                                                   'StreamingMovies',\n                                                   'Contract',\n                                                   'PaperlessBilling',\n                                                   'PaymentMethod'])],\n                                   verbose_feature_names_out=False)),\n                ('clf',\n                 RandomForestClassifier(max_depth=10, n_estimators=300,\n                                        n_jobs=1, random_state=463))])"
+    },
+    "AdaBoost": {
+      "pipeline": "Pipeline(steps=[('pre',\n                 ColumnTransformer(transformers=[('num',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='median'))]),\n                                                  ['tenure', 'MonthlyCharges',\n                                                   'TotalCharges']),\n                                                 ('cat',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='most_frequent')),\n                                                                  ('ord',\n                                                                   OrdinalEncoder(handle_unknown='use_encoded_value',\n                                                                                  unknown_value=-1))]),\n                                                  ['gender', 'SeniorCitizen',\n                                                   'Partner', 'Dependents',\n                                                   'PhoneService',\n                                                   'MultipleLines',\n                                                   'InternetService',\n                                                   'OnlineSecurity',\n                                                   'OnlineBackup',\n                                                   'DeviceProtection',\n                                                   'TechSupport', 'StreamingTV',\n                                                   'StreamingMovies',\n                                                   'Contract',\n                                                   'PaperlessBilling',\n                                                   'PaymentMethod'])],\n                                   verbose_feature_names_out=False)),\n                ('clf',\n                 AdaBoostClassifier(learning_rate=0.5, n_estimators=400,\n                                    random_state=463))])"
+    },
+    "Gradient Boosting": {
+      "pipeline": "Pipeline(steps=[('pre',\n                 ColumnTransformer(transformers=[('num',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='median'))]),\n                                                  ['tenure', 'MonthlyCharges',\n                                                   'TotalCharges']),\n                                                 ('cat',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='most_frequent')),\n                                                                  ('ord',\n                                                                   OrdinalEncoder(handle_unknown='use_encoded_value',\n                                                                                  unknown_value=-1))]),\n                                                  ['gender', 'SeniorCitizen',\n                                                   'Partner', 'Dependents',\n                                                   'PhoneService',\n                                                   'MultipleLines',\n                                                   'InternetService',\n                                                   'OnlineSecurity',\n                                                   'OnlineBackup',\n                                                   'DeviceProtection',\n                                                   'TechSupport', 'StreamingTV',\n                                                   'StreamingMovies',\n                                                   'Contract',\n                                                   'PaperlessBilling',\n                                                   'PaymentMethod'])],\n                                   verbose_feature_names_out=False)),\n                ('clf',\n                 GradientBoostingClassifier(learning_rate=0.05,\n                                            n_estimators=200,\n                                            random_state=463))])"
+    }
+  },
+  "params_q2": {
+    "Dummy (majority)": {
+      "clf__strategy": "most_frequent"
+    },
+    "Logistic Regression": {
+      "clf__C": 10,
+      "clf__class_weight": null
+    },
+    "Categorical NB": {
+      "clf__alpha": 0.01,
+      "pre__num__bin__n_bins": 8
+    },
+    "Gaussian NB (one-hot repr.)": {
+      "clf__var_smoothing": 3.0
+    },
+    "k-NN": {
+      "clf__n_neighbors": 51,
+      "clf__p": 2,
+      "clf__weights": "uniform"
+    }
+  },
+  "params_q4": {
+    "Decision Tree": {
+      "clf__ccp_alpha": 0.0,
+      "clf__class_weight": null,
+      "clf__criterion": "entropy",
+      "clf__max_depth": 8,
+      "clf__min_samples_leaf": 20
+    },
+    "Random Forest": {
+      "clf__class_weight": null,
+      "clf__max_depth": 10,
+      "clf__max_features": "sqrt",
+      "clf__min_samples_leaf": 1,
+      "clf__n_estimators": 300
+    },
+    "AdaBoost": {
+      "clf__learning_rate": 0.5,
+      "clf__n_estimators": 400
+    },
+    "Gradient Boosting": {
+      "clf__learning_rate": 0.05,
+      "clf__max_depth": 3,
+      "clf__n_estimators": 200
+    },
+    "Logistic Regression (Q2 ref.)": {
+      "clf__C": 10,
+      "clf__class_weight": null
+    }
+  },
+  "nb_bins": 8,
+  "selection_rule": "highest weighted MCDA score with base weights {'performance': 0.4, 'stability': 0.1, 'robustness': 0.2, 'interpretability': 0.15, 'cost': 0.1, 'implementation': 0.05}; ties broken by CV Macro-F1 mean",
+  "selected_model": "Logistic Regression",
+  "test_metrics_to_report": [
+    "accuracy",
+    "macro_f1",
+    "roc_auc",
+    "pr_auc",
+    "per-class P/R/F1"
+  ]
+}

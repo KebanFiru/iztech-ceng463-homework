@@ -1,0 +1,8 @@
+model,win_share_uniform_dirichlet,win_share_perf_weight_ge_0.4
+Logistic Regression,0.6134,0.7872
+Categorical NB,0.078,0.0
+k-NN,0.3082,0.2128
+Decision Tree,0.0004,0.0
+Random Forest,0.0,0.0
+AdaBoost,0.0,0.0
+Gradient Boosting,0.0,0.0

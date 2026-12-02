@@ -1,0 +1,64 @@
+scenario,severity,model,macro_f1_mean,macro_f1_sd
+numeric Gaussian noise (x SD),0.0,Logistic Regression,0.7250150125559559,0.0
+numeric Gaussian noise (x SD),0.0,Categorical NB,0.6952720835601229,0.0
+numeric Gaussian noise (x SD),0.0,k-NN,0.718141395735747,0.0
+numeric Gaussian noise (x SD),0.0,Decision Tree,0.7065500364469437,0.0
+numeric Gaussian noise (x SD),0.0,Random Forest,0.728939534361221,0.0
+numeric Gaussian noise (x SD),0.0,AdaBoost,0.7315883720044196,0.0
+numeric Gaussian noise (x SD),0.0,Gradient Boosting,0.7116546591746435,0.0
+numeric Gaussian noise (x SD),0.1,Logistic Regression,0.7151040248844478,0.0075405196401011326
+numeric Gaussian noise (x SD),0.1,Categorical NB,0.696859789843033,0.0006835948195924118
+numeric Gaussian noise (x SD),0.1,k-NN,0.720136392719683,0.0034221496370834617
+numeric Gaussian noise (x SD),0.1,Decision Tree,0.6873621871559076,0.0033379468512957852
+numeric Gaussian noise (x SD),0.1,Random Forest,0.7068275104387522,0.0070693893215287
+numeric Gaussian noise (x SD),0.1,AdaBoost,0.7179865623496007,0.005014317613782145
+numeric Gaussian noise (x SD),0.1,Gradient Boosting,0.7091944060070903,0.0025968381093421046
+numeric Gaussian noise (x SD),0.25,Logistic Regression,0.7005762120654119,0.01444935715324234
+numeric Gaussian noise (x SD),0.25,Categorical NB,0.6956061432196233,0.0031674183696466674
+numeric Gaussian noise (x SD),0.25,k-NN,0.7149704732437686,0.0031189233991375715
+numeric Gaussian noise (x SD),0.25,Decision Tree,0.6870713197067844,0.005988872289336611
+numeric Gaussian noise (x SD),0.25,Random Forest,0.6983418739418658,0.004803062078754377
+numeric Gaussian noise (x SD),0.25,AdaBoost,0.6965524471904034,0.006169002988658408
+numeric Gaussian noise (x SD),0.25,Gradient Boosting,0.7017972563993347,0.006137018724146786
+numeric Gaussian noise (x SD),0.5,Logistic Regression,0.6655145946789591,0.009037706126962886
+numeric Gaussian noise (x SD),0.5,Categorical NB,0.6945998769071926,0.004164771438639504
+numeric Gaussian noise (x SD),0.5,k-NN,0.7111712911759067,0.005306870689589448
+numeric Gaussian noise (x SD),0.5,Decision Tree,0.6792534364736016,0.003187991753480795
+numeric Gaussian noise (x SD),0.5,Random Forest,0.6864985223995119,0.0056903522178291775
+numeric Gaussian noise (x SD),0.5,AdaBoost,0.6864526177067868,0.011714128106688954
+numeric Gaussian noise (x SD),0.5,Gradient Boosting,0.6883514402173843,0.008670953955066828
+numeric Gaussian noise (x SD),1.0,Logistic Regression,0.6224313919267589,0.006941686755619186
+numeric Gaussian noise (x SD),1.0,Categorical NB,0.6978685907587238,0.004203045310335817
+numeric Gaussian noise (x SD),1.0,k-NN,0.6995195095330196,0.007352804073610199
+numeric Gaussian noise (x SD),1.0,Decision Tree,0.6740591421179059,0.006840586199202127
+numeric Gaussian noise (x SD),1.0,Random Forest,0.6708159022079118,0.013850123625223611
+numeric Gaussian noise (x SD),1.0,AdaBoost,0.6712611830139351,0.011835957770538747
+numeric Gaussian noise (x SD),1.0,Gradient Boosting,0.6730051118602279,0.007684261766830235
+missing-cell rate (MCAR),0.0,Logistic Regression,0.7250150125559559,0.0
+missing-cell rate (MCAR),0.0,Categorical NB,0.6952720835601229,0.0
+missing-cell rate (MCAR),0.0,k-NN,0.718141395735747,0.0
+missing-cell rate (MCAR),0.0,Decision Tree,0.7065500364469437,0.0
+missing-cell rate (MCAR),0.0,Random Forest,0.728939534361221,0.0
+missing-cell rate (MCAR),0.0,AdaBoost,0.7315883720044196,0.0
+missing-cell rate (MCAR),0.0,Gradient Boosting,0.7116546591746435,0.0
+missing-cell rate (MCAR),0.1,Logistic Regression,0.6775776224109766,0.007348896646635413
+missing-cell rate (MCAR),0.1,Categorical NB,0.6830136446577049,0.002701886950947619
+missing-cell rate (MCAR),0.1,k-NN,0.7123257954536197,0.009576780727687587
+missing-cell rate (MCAR),0.1,Decision Tree,0.6896996892624218,0.0041682740308638215
+missing-cell rate (MCAR),0.1,Random Forest,0.7183569668287675,0.00853308609030455
+missing-cell rate (MCAR),0.1,AdaBoost,0.7205231594292939,0.004920919310672484
+missing-cell rate (MCAR),0.1,Gradient Boosting,0.7043854258280839,0.003917515150891602
+missing-cell rate (MCAR),0.3,Logistic Regression,0.609404805970233,0.01293972659479731
+missing-cell rate (MCAR),0.3,Categorical NB,0.6408286210287288,0.005283433016679883
+missing-cell rate (MCAR),0.3,k-NN,0.6990442790478595,0.006481160718945983
+missing-cell rate (MCAR),0.3,Decision Tree,0.6531740958689195,0.009630917185374994
+missing-cell rate (MCAR),0.3,Random Forest,0.677465947003717,0.014860231517242084
+missing-cell rate (MCAR),0.3,AdaBoost,0.6766207632338096,0.008745361177020367
+missing-cell rate (MCAR),0.3,Gradient Boosting,0.6751874192686225,0.013413932162491786
+missing-cell rate (MCAR),0.5,Logistic Regression,0.5653036911385569,0.008164480453509048
+missing-cell rate (MCAR),0.5,Categorical NB,0.5621383178420135,0.004119019383451795
+missing-cell rate (MCAR),0.5,k-NN,0.6488132419778871,0.007068318452418089
+missing-cell rate (MCAR),0.5,Decision Tree,0.6190192339413536,0.0060905492875818895
+missing-cell rate (MCAR),0.5,Random Forest,0.6242606894821001,0.01364978126255582
+missing-cell rate (MCAR),0.5,AdaBoost,0.6234900730412418,0.01307698931508247
+missing-cell rate (MCAR),0.5,Gradient Boosting,0.6250861051145027,0.013840557366875672

@@ -1,0 +1,95 @@
+{
+  "cost": {
+    "Logistic Regression": {
+      "train_s": 0.03730024000014964,
+      "infer_ms_per_1k": 4.879893541574715
+    },
+    "Categorical NB": {
+      "train_s": 0.024229197999375174,
+      "infer_ms_per_1k": 5.129397444886933
+    },
+    "k-NN": {
+      "train_s": 0.023719419000372,
+      "infer_ms_per_1k": 40.40797586970601
+    },
+    "Decision Tree": {
+      "train_s": 0.039506510000137496,
+      "infer_ms_per_1k": 4.872469127185545
+    },
+    "Random Forest": {
+      "train_s": 0.7621436600002198,
+      "infer_ms_per_1k": 31.19266997855112
+    },
+    "AdaBoost": {
+      "train_s": 1.0138026360000367,
+      "infer_ms_per_1k": 34.627762242271814
+    },
+    "Gradient Boosting": {
+      "train_s": 0.8233226509992164,
+      "infer_ms_per_1k": 7.045731014587617
+    }
+  },
+  "bootstrap": {
+    "model_A": "Logistic Regression",
+    "model_B": "k-NN",
+    "resamples": 10000,
+    "unit": "validation customer (row), paired",
+    "n_val": 1409,
+    "obs_diff_macro_f1": 0.006873616820208928,
+    "ci95_macro_f1": [
+      -0.00920366285564555,
+      0.022836266086133192
+    ],
+    "p_diff_le_0_f1": 0.2024,
+    "obs_diff_auc": 0.007614508253894425,
+    "ci95_auc": [
+      8.572453814577648e-05,
+      0.015303326178748845
+    ],
+    "p_diff_le_0_auc": 0.0233,
+    "ci95_A_macro_f1": [
+      0.6973898683404475,
+      0.7510214609944981
+    ],
+    "ci95_B_macro_f1": [
+      0.690706798989247,
+      0.7442295352189003
+    ]
+  },
+  "rel_drop_noise_1sd": {
+    "Logistic Regression": 0.1414917192784056,
+    "Categorical NB": -0.0037345195643487933,
+    "k-NN": 0.025930668129288122,
+    "Decision Tree": 0.04598527019038326,
+    "Random Forest": 0.07973724762266292,
+    "AdaBoost": 0.0824605629326761,
+    "Gradient Boosting": 0.05430941372496632
+  },
+  "robust_mean": {
+    "AdaBoost": 0.6930632025651815,
+    "Categorical NB": 0.6962336001821432,
+    "Decision Tree": 0.6819365213635499,
+    "Gradient Boosting": 0.6930870536210093,
+    "Logistic Regression": 0.6759065558888944,
+    "Random Forest": 0.6906209522470104,
+    "k-NN": 0.7114494166680945
+  },
+  "winner": "Logistic Regression",
+  "weights": {
+    "performance": 0.4,
+    "stability": 0.1,
+    "robustness": 0.2,
+    "interpretability": 0.15,
+    "cost": 0.1,
+    "implementation": 0.05
+  },
+  "val_macro_f1": {
+    "Logistic Regression": 0.7250150125559559,
+    "Categorical NB": 0.6952720835601229,
+    "k-NN": 0.718141395735747,
+    "Decision Tree": 0.7065500364469437,
+    "Random Forest": 0.728939534361221,
+    "AdaBoost": 0.7315883720044196,
+    "Gradient Boosting": 0.7116546591746435
+  }
+}
