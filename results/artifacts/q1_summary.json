@@ -1,0 +1,95 @@
+{
+  "n_rows": 7043,
+  "n_cols": 21,
+  "class_counts": {
+    "0": 5174,
+    "1": 1869
+  },
+  "churn_rate": 0.2653698707936959,
+  "blank_totalcharges": 11,
+  "blank_rows_tenure": [
+    0
+  ],
+  "tenure0_rows": 11,
+  "duplicate_ids": 0,
+  "duplicate_rows_excl_id": 22,
+  "rows_in_duplicate_groups": 42,
+  "duplicate_groups_conflicting_labels": 0,
+  "duplicate_tenure_values": [
+    1
+  ],
+  "totalcharges_ratio_quantiles": {
+    "0.0": 0.689,
+    "0.01": 0.855,
+    "0.5": 1.0,
+    "0.99": 1.159,
+    "1.0": 1.573
+  },
+  "corr_numeric": {
+    "tenure": {
+      "tenure": 1.0,
+      "MonthlyCharges": 0.248,
+      "TotalCharges": 0.826
+    },
+    "MonthlyCharges": {
+      "tenure": 0.248,
+      "MonthlyCharges": 1.0,
+      "TotalCharges": 0.651
+    },
+    "TotalCharges": {
+      "tenure": 0.826,
+      "MonthlyCharges": 0.651,
+      "TotalCharges": 1.0
+    }
+  },
+  "iqr_outliers": {
+    "tenure": 0,
+    "MonthlyCharges": 0,
+    "TotalCharges": 0
+  },
+  "no_internet_rows": 1526,
+  "no_internet_consistent": true,
+  "no_phone_consistent": true,
+  "churn_rate_by": {
+    "Contract": {
+      "Month-to-month": 0.427,
+      "One year": 0.113,
+      "Two year": 0.028
+    },
+    "InternetService": {
+      "DSL": 0.19,
+      "Fiber optic": 0.419,
+      "No": 0.074
+    },
+    "PaymentMethod": {
+      "Bank transfer (automatic)": 0.167,
+      "Credit card (automatic)": 0.152,
+      "Electronic check": 0.453,
+      "Mailed check": 0.191
+    },
+    "SeniorCitizen": {
+      "No": 0.236,
+      "Yes": 0.417
+    }
+  },
+  "split_sizes": {
+    "train": 4225,
+    "val": 1409,
+    "test": 1409
+  },
+  "split_churn_rates": {
+    "train": 0.26532544378698225,
+    "val": 0.2654364797728886,
+    "test": 0.2654364797728886
+  },
+  "dup_vectors_train_test_overlap": 12,
+  "dup_vectors_train_val_overlap": 13,
+  "stratify_singleton_error": "The least populated classes in y have only 1 member, which is too few. The minimum number of groups for any class cannot be less than 2. Classes with too few members are: [1]",
+  "onehot_n_features": 46,
+  "unknown_category_rowsum_onehot_payment": 0.0,
+  "train_medians_used_for_imputation": {
+    "tenure": 29.0,
+    "MonthlyCharges": 70.4,
+    "TotalCharges": 1399.35
+  }
+}

@@ -1,0 +1,22 @@
+column,role,dtype_raw,missing,unique,note
+customerID,identifier,str,0,7043,"Unique per row; excluded (pure ID, leakage risk if encoded)."
+gender,categorical,str,0,2,
+SeniorCitizen,categorical,int64,0,2,0/1 int recoded to No/Yes.
+Partner,categorical,str,0,2,
+Dependents,categorical,str,0,2,
+tenure,numeric,int64,0,73,"Months, 0-72; 11 rows with tenure 0 (new customers)."
+PhoneService,categorical,str,0,2,
+MultipleLines,categorical,str,0,3,Level 'No phone service' duplicates PhoneService=No.
+InternetService,categorical,str,0,3,
+OnlineSecurity,categorical,str,0,3,Level 'No internet service' duplicates InternetService=No.
+OnlineBackup,categorical,str,0,3,Level 'No internet service' duplicates InternetService=No.
+DeviceProtection,categorical,str,0,3,Level 'No internet service' duplicates InternetService=No.
+TechSupport,categorical,str,0,3,Level 'No internet service' duplicates InternetService=No.
+StreamingTV,categorical,str,0,3,Level 'No internet service' duplicates InternetService=No.
+StreamingMovies,categorical,str,0,3,Level 'No internet service' duplicates InternetService=No.
+Contract,categorical,str,0,3,Strongest single predictor (month-to-month).
+PaperlessBilling,categorical,str,0,2,
+PaymentMethod,categorical,str,0,4,
+MonthlyCharges,numeric,float64,0,1585,"USD, 18.25-118.75; no IQR outliers."
+TotalCharges,numeric,str,11,6530,Stored as text; 11 blanks (all tenure 0); ~tenure x MonthlyCharges (r=0.83 with tenure).
+Churn,target,str,0,2,Binary; 26.5% positive (Churn=Yes).
