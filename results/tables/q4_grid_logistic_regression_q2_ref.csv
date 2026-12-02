@@ -1,0 +1,2 @@
+param_clf__C,param_clf__class_weight,mean_train_f1_macro,mean_test_f1_macro,std_test_f1_macro,mean_test_roc_auc
+10,,0.7474125519593292,0.7453780223134097,0.016744964139833993,0.849807056405233

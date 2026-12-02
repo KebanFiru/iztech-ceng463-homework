@@ -1,0 +1,4 @@
+criterion,best_cv_macro_f1,mean_cv_macro_f1_all_configs,best_config
+entropy,0.7304896136939576,0.6960489907909815,"{'ccp_alpha': 0.0, 'class_weight': None, 'criterion': 'entropy', 'max_depth': 8, 'min_samples_leaf': 20}"
+gini,0.7242971341072447,0.6962560964400033,"{'ccp_alpha': 0.0, 'class_weight': None, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 20}"
+log_loss,0.7304896136939576,0.6960489907909815,"{'ccp_alpha': 0.0, 'class_weight': None, 'criterion': 'log_loss', 'max_depth': 8, 'min_samples_leaf': 20}"

@@ -1,0 +1,305 @@
+{
+  "best_params": {
+    "Decision Tree": {
+      "clf__ccp_alpha": 0.0,
+      "clf__class_weight": null,
+      "clf__criterion": "entropy",
+      "clf__max_depth": 8,
+      "clf__min_samples_leaf": 20
+    },
+    "Random Forest": {
+      "clf__class_weight": null,
+      "clf__max_depth": 10,
+      "clf__max_features": "sqrt",
+      "clf__min_samples_leaf": 1,
+      "clf__n_estimators": 300
+    },
+    "AdaBoost": {
+      "clf__learning_rate": 0.5,
+      "clf__n_estimators": 400
+    },
+    "Gradient Boosting": {
+      "clf__learning_rate": 0.05,
+      "clf__max_depth": 3,
+      "clf__n_estimators": 200
+    },
+    "Logistic Regression (Q2 ref.)": {
+      "clf__C": 10,
+      "clf__class_weight": null
+    }
+  },
+  "summary": {
+    "small_tree_text": "|--- Contract <= 0.50\n|   |--- OnlineSecurity <= 0.50\n|   |   |--- tenure <= 16.50\n|   |   |   |--- weights: [247.05, 1085.46] class: 1\n|   |   |--- tenure >  16.50\n|   |   |   |--- weights: [289.92, 448.51] class: 1\n|   |--- OnlineSecurity >  0.50\n|   |   |--- MonthlyCharges <= 91.45\n|   |   |   |--- weights: [335.52, 241.21] class: 0\n|   |   |--- MonthlyCharges >  91.45\n|   |   |   |--- weights: [38.79, 109.30] class: 1\n|--- Contract >  0.50\n|   |--- Contract <= 1.50\n|   |   |--- MonthlyCharges <= 70.02\n|   |   |   |--- weights: [290.60, 35.81] class: 0\n|   |   |--- MonthlyCharges >  70.02\n|   |   |   |--- weights: [242.28, 143.22] class: 0\n|   |--- Contract >  1.50\n|   |   |--- PaymentMethod <= 2.50\n|   |   |   |--- weights: [513.15, 49.00] class: 0\n|   |   |--- PaymentMethod >  2.50\n|   |   |   |--- weights: [155.17, 0.00] class: 0\n",
+    "category_codes": {
+      "gender": [
+        "Female",
+        "Male"
+      ],
+      "SeniorCitizen": [
+        "No",
+        "Yes"
+      ],
+      "Partner": [
+        "No",
+        "Yes"
+      ],
+      "Dependents": [
+        "No",
+        "Yes"
+      ],
+      "PhoneService": [
+        "No",
+        "Yes"
+      ],
+      "MultipleLines": [
+        "No",
+        "No phone service",
+        "Yes"
+      ],
+      "InternetService": [
+        "DSL",
+        "Fiber optic",
+        "No"
+      ],
+      "OnlineSecurity": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "OnlineBackup": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "DeviceProtection": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "TechSupport": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "StreamingTV": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "StreamingMovies": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "Contract": [
+        "Month-to-month",
+        "One year",
+        "Two year"
+      ],
+      "PaperlessBilling": [
+        "No",
+        "Yes"
+      ],
+      "PaymentMethod": [
+        "Bank transfer (automatic)",
+        "Credit card (automatic)",
+        "Electronic check",
+        "Mailed check"
+      ]
+    },
+    "small_tree_val_macro_f1": 0.6874213119228004,
+    "rf_curves": {
+      "n_estimators": {
+        "n": [
+          1,
+          5,
+          10,
+          25,
+          50,
+          100,
+          200,
+          400,
+          800
+        ],
+        "train": [
+          0.7898252418785057,
+          0.847781469176818,
+          0.8625311998573721,
+          0.856430884436349,
+          0.8627555150779195,
+          0.8643796819696902,
+          0.8707023075188887,
+          0.8713035033399272,
+          0.8721287968751786
+        ],
+        "val": [
+          0.6714491461490981,
+          0.6999388334262058,
+          0.7056816599359421,
+          0.7210253601819867,
+          0.7218305092394124,
+          0.7190468166371781,
+          0.7231177853986929,
+          0.7275333643482111,
+          0.7231177853986929
+        ],
+        "oob_auc": [
+          NaN,
+          NaN,
+          NaN,
+          0.8226710434350772,
+          0.8335722028840229,
+          0.8387307218334146,
+          0.8402372237600817,
+          0.840636696800537,
+          0.8409565626235781
+        ]
+      },
+      "max_depth": {
+        "d": [
+          2,
+          3,
+          4,
+          6,
+          8,
+          10,
+          12,
+          16,
+          20,
+          40
+        ],
+        "train": [
+          0.572623371003995,
+          0.6915173779717938,
+          0.7086317367931139,
+          0.7499650870131831,
+          0.7938170434142074,
+          0.8689714832177756,
+          0.9638251834858789,
+          0.996960968623098,
+          0.9984817852681642,
+          0.9984817852681642
+        ],
+        "val": [
+          0.5625827542097114,
+          0.6917229053033804,
+          0.7077852136468143,
+          0.7211827341953525,
+          0.7231177853986929,
+          0.728939534361221,
+          0.7248595815267032,
+          0.7164710683327704,
+          0.7126591098346448,
+          0.7107292064040077
+        ]
+      }
+    },
+    "boost_curves": {
+      "GB lr=0.01": {
+        "best_val_iter": 391,
+        "best_val": 0.7193420083546169,
+        "val_at_800": 0.7117381970640495,
+        "train_at_800": 0.7681703230693826
+      },
+      "GB lr=0.05": {
+        "best_val_iter": 141,
+        "best_val": 0.7197411267088891,
+        "val_at_800": 0.706211272630292,
+        "train_at_800": 0.8457332932503601
+      },
+      "GB lr=0.1": {
+        "best_val_iter": 37,
+        "best_val": 0.720039738858927,
+        "val_at_800": 0.6945384807804553,
+        "train_at_800": 0.9033750405715695
+      },
+      "GB lr=0.3": {
+        "best_val_iter": 15,
+        "best_val": 0.7189425832799656,
+        "val_at_800": 0.6730873948226961,
+        "train_at_800": 0.9957502103699752
+      },
+      "Ada lr=0.05": {
+        "best_val_iter": 648,
+        "best_val": 0.705681082671374,
+        "val_at_800": 0.7049878010345427,
+        "train_at_800": 0.7252887258106464
+      },
+      "Ada lr=0.1": {
+        "best_val_iter": 566,
+        "best_val": 0.718211271549138,
+        "val_at_800": 0.7122340566567081,
+        "train_at_800": 0.7347011387517717
+      },
+      "Ada lr=0.5": {
+        "best_val_iter": 347,
+        "best_val": 0.7376212553176431,
+        "val_at_800": 0.7344508336543223,
+        "train_at_800": 0.7443038097408714
+      },
+      "Ada lr=1.0": {
+        "best_val_iter": 37,
+        "best_val": 0.7434546282164565,
+        "val_at_800": 0.7279393828201391,
+        "train_at_800": 0.7445403749787088
+      }
+    },
+    "spearman_impurity_vs_perm_Decision Tree": 0.8543859649122807,
+    "spearman_impurity_vs_perm_Random Forest": 0.756140350877193,
+    "spearman_impurity_vs_perm_Gradient Boosting": 0.8912280701754386,
+    "spearman_impurity_vs_perm_AdaBoost": 0.7592760180995475,
+    "noise_demo": [
+      {
+        "feature": "tenure",
+        "impurity": 0.1355,
+        "perm_auc_drop": 0.021,
+        "impurity_rank": 3,
+        "perm_rank": 2
+      },
+      {
+        "feature": "MonthlyCharges",
+        "impurity": 0.1388,
+        "perm_auc_drop": 0.0078,
+        "impurity_rank": 2,
+        "perm_rank": 4
+      },
+      {
+        "feature": "TotalCharges",
+        "impurity": 0.1524,
+        "perm_auc_drop": 0.0142,
+        "impurity_rank": 1,
+        "perm_rank": 3
+      },
+      {
+        "feature": "Contract",
+        "impurity": 0.0755,
+        "perm_auc_drop": 0.0382,
+        "impurity_rank": 5,
+        "perm_rank": 1
+      },
+      {
+        "feature": "NOISE_continuous",
+        "impurity": 0.12,
+        "perm_auc_drop": -0.0021,
+        "impurity_rank": 4,
+        "perm_rank": 18
+      },
+      {
+        "feature": "NOISE_binary",
+        "impurity": 0.0227,
+        "perm_auc_drop": -0.001,
+        "impurity_rank": 11,
+        "perm_rank": 12
+      }
+    ],
+    "grouped_perm_gb": {
+      "tenure": 0.05206741326306532,
+      "TotalCharges": 0.010463070603735464,
+      "tenure+TotalCharges (joint)": 0.08362661138236574,
+      "MonthlyCharges": 0.01922427600816342,
+      "InternetService": 0.0006339610943190798,
+      "MonthlyCharges+InternetService (joint)": 0.02201296856028303
+    },
+    "corr_tenure_totalcharges_train": 0.8255193501657424
+  }
+}
