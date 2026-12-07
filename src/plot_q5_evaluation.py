@@ -9,7 +9,7 @@ from matplotlib.colors import ListedColormap
 import numpy as np
 import pandas as pd
 
-from common import SEED, TAB, load_json, save_fig, set_seed
+from common import FIG, SEED, TAB, load_json, save_fig, set_seed
 from plot_style import BLUE, GREEN, ORANGE, apply_plot_style
 
 
@@ -93,10 +93,11 @@ def make_fig_q5_test() -> None:
         "Final Untouched Test Set Evaluation (n = 1,409; ★ = Pre-Registered Selected Model)",
         fontsize=11,
         fontweight="bold",
-        y=1.01,
+        y=0.98,
     )
-    fig.tight_layout()
-    save_fig(fig, "fig_q5_test")
+    fig.tight_layout(rect=[0, 0, 1, 0.93])
+    fig.savefig(FIG / "fig_q5_test.pdf", bbox_inches="tight", pad_inches=0.15)
+    fig.savefig(FIG / "fig_q5_test.png", dpi=150, bbox_inches="tight", pad_inches=0.15)
     plt.close(fig)
 
 
