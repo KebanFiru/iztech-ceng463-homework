@@ -27,7 +27,7 @@ def apply_plot_style() -> None:
     plt.rcParams.update({
         "figure.dpi": 150,
         "savefig.bbox": "tight",
-        "savefig.pad_inches": 0.08,
+        "savefig.pad_inches": 0.15,
         "font.size": 9.5,
         "axes.titlesize": 10.5,
         "axes.titleweight": "bold",
