@@ -9,7 +9,7 @@ from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 
-from common import SEED, TAB, clean_telco, load_telco_raw, save_fig, set_seed
+from common import FIG, SEED, TAB, clean_telco, load_telco_raw, save_fig, set_seed
 from plot_style import BLUE, GREEN, ORANGE, RED, apply_plot_style
 
 
@@ -20,7 +20,7 @@ def make_fig_q1_numeric_hist() -> None:
         ("MonthlyCharges", "MonthlyCharges (USD)", np.linspace(15, 120, 22)),
         ("TotalCharges", "TotalCharges (USD)", np.linspace(0, 8800, 23)),
     ]
-    fig, axes = plt.subplots(1, 3, figsize=(13.2, 3.8))
+    fig, axes = plt.subplots(1, 3, figsize=(13.4, 4.0), constrained_layout=True)
     no_df = df[df["Churn"] == 0]
     yes_df = df[df["Churn"] == 1]
 
@@ -52,10 +52,9 @@ def make_fig_q1_numeric_hist() -> None:
         "Telco Customer Churn: Numeric Feature Distributions by Class (dashed lines = class medians)",
         fontsize=11,
         fontweight="bold",
-        y=1.02,
     )
-    fig.tight_layout()
-    save_fig(fig, "fig_q1_numeric_hist")
+    fig.savefig(FIG / "fig_q1_numeric_hist.pdf", bbox_inches="tight", pad_inches=0.15)
+    fig.savefig(FIG / "fig_q1_numeric_hist.png", dpi=150, bbox_inches="tight", pad_inches=0.15)
     plt.close(fig)
 
 
