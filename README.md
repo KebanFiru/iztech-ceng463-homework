@@ -230,7 +230,7 @@ Other versions will probably work, but the stored results were produced with the
 # or
 bash run_all.sh      # local environment (Option B)
 ```
-Both run the same `run_all.sh`: environment capture, data download, Q1–Q5 in order. Console output of each step is also written to `results/logs_*.txt` (not tracked in Git).
+Both run the same `run_all.sh`: environment capture, data download, Q1–Q5, followed by the supplementary diagnostic, Q3 test, and report-builder scripts in order. Console output of each modelling step is also written to `results/logs_*.txt` (not tracked in Git).
 
 ### Step by step
 The order matters because later scripts read the tuned hyperparameters of earlier ones.
@@ -247,8 +247,13 @@ The order matters because later scripts read the tuned hyperparameters of earlie
 | 6 | `python q5_final_test.py` | `frozen_candidates.json` | 17 s |
 | | **total** | | **903 s (≈ 15 min)** |
 
-\* Measured inside Docker on the machine described in Section 9 (`n_jobs=2`); recorded automatically in
-`results/timings.csv`. Image pull/build time is not included. Times depend on the hardware.
+\* Measured inside Docker on the machine described in Section 9 (`n_jobs=2`) for the core pipeline
+(`download_data.py`–`q5_final_test.py`) in `results/timings.csv`. Image pull/build time is not included. Times
+depend on the hardware. The supplementary scripts in Section 7 (`q2_diagnostics_extra.py`,
+`q3_diagnostics_extra.py`, `q4_encoding_ablation.py`, `q5_diagnostics_extra.py`, `q5_posthoc_test.py`,
+`q3_final_test.py`, and the table/figure generators) were executed individually in the same Docker environment
+after the 903 s core run so that frozen artifacts remain untouched; their outputs reside in `results/tables/`,
+`results/figures/`, and `report/tables/` without separate entries in `timings.csv` or `logs_*.txt`.
 
 > **Important — test-set rule.** `q5_final_test.py` is the *only* script that loads the test labels, and it
 > was run once, after the freeze. Re-running it reproduces the same deterministic numbers, but it must never
@@ -318,7 +323,7 @@ The stored results were produced by `./run_docker.sh` (full pipeline inside Dock
 | GPU | Host has an NVIDIA RTX 4050 (Mobile); not exposed to the container and not used by any script |
 | Parallelism | `n_jobs = 2` (scikit-learn); BLAS/OpenMP thread pools at their default of 16 threads |
 | Seed | 463 |
-| Run time | 903 s (≈ 15 min) for the full pipeline, see `results/timings.csv` |
+| Run time | 903 s (≈ 15 min) for the core Q1–Q5 pipeline (`results/timings.csv`); supplementary scripts run individually afterward |
 
 No dataset reduction was needed; all required comparisons were run on the full data.
 

@@ -9,7 +9,7 @@ running `bash run_all.sh` from the repository root regenerates all files.
 | [`figures/`](figures) | Every figure as PNG (shown below) and as vector PDF. |
 | [`artifacts/`](artifacts) | JSON summaries passed between scripts: tuned hyperparameters, the freeze file and the final test summary. |
 | [`environment.txt`](environment.txt) | Hardware and software of the run that produced these files (Docker container + host). |
-| [`timings.csv`](timings.csv) | Wall-clock time of every pipeline step and the total. |
+| [`timings.csv`](timings.csv) | Wall-clock time of the core pipeline steps (`download_data.py`–`q5_final_test.py`, total 903.2 s). Supplementary scripts added afterward ran individually without regenerating `timings.csv`. |
 
 Data partitions used everywhere: **Telco churn** train 4,225 / validation 1,409 / test 1,409 (stratified);
 **California Housing** train 12,384 / validation 4,128 / test 4,128. Hyperparameters are always selected by
