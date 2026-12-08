@@ -276,6 +276,14 @@ count), and floating-point noise in the last digits of some regression coefficie
 | `q4_trees.py` | tuning + grids, Gini vs entropy, small-tree leaves, RF max_features vs tree correlation, comparison with timings, impurity vs permutation importance, noise-feature and grouped-permutation demos; tree, RF, boosting and importance figures; `q4_summary.json` |
 | `q5_selection.py` | repeated-CV variation, robustness (noise and missing cells), pairwise bootstrap, MCDA raw/normalised scores, one-at-a-time and Dirichlet sensitivity; CV boxplot, robustness and bootstrap figures; `frozen_candidates.json`, `q5_summary.json` |
 | `q5_final_test.py` | `q5_final_test.csv`, `q5_final_test.json` (selected model and its test Macro-F1 CI) |
+| `q2_diagnostics_extra.py` | `q2_cost_analysis.csv` (`t_q2_cost_analysis.tex`), `q2_calibration.csv` (`t_q2_calibration.tex`), `fig_q2_cost_curve.pdf/png`, `fig_q2_calibration.pdf/png` (train/val only) |
+| `q3_diagnostics_extra.py` | `q3_ablation.csv` (`t_q3_ablation.tex`), `q3_spatial_cv.csv` (`t_q3_spatial_cv.tex`) (5-fold train CV only) |
+| `q4_encoding_ablation.py` | `q4_encoding_ablation.csv` (`t_q4_encoding_ablation.tex`) (5-fold train CV only) |
+| `q5_diagnostics_extra.py` | `q5_nadeau_bengio.csv` (`t_q5_nadeau_bengio.tex`), `q5_mcda_rank_norm.csv` (`t_q5_mcda_rank_norm.tex`) |
+| `q5_posthoc_test.py` | `q5_posthoc_test_bootstrap.csv` (`t_q5_posthoc_test_bootstrap.tex`) (post-hoc after freeze) |
+| `q3_final_test.py` | `q3_final_test.csv` (`t_q3_test.tex`) (single untouched California Housing test evaluation) |
+| `make_q1_audit_tables.py`, `make_report_tables.py`, `make_summary_tables.py` | Deterministically convert `data/` and `results/` into `booktabs` LaTeX tables (`report/tables/` and `results/tables/`) and Q1 overview figures |
+| `plot_style.py`, `plot_q1_diagnostics.py`, `plot_q2_heatmaps.py`, `plot_q3_spatial_residuals.py`, `plot_q5_evaluation.py` | Diagnostic/comparison figures (`fig_q1_*`, `fig_q2_heat_*`, `fig_q3_residual_map.*`, `fig_q5_test.*`, `q5_mcda_sensitivity.*`) |
 
 ---
 

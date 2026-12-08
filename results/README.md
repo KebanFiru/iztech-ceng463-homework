@@ -26,7 +26,13 @@ Data partitions used everywhere: **Telco churn** train 4,225 / validation 1,409 
 | `tables/q1_stratified_vs_random.csv` | Class-proportion deviation of the test part over 1,000 random vs stratified splits (full data, n=200, n=60) |
 | `tables/q1_leakage_demo.csv` | CV and validation ROC-AUC / Macro-F1 for valid vs deliberately INVALID procedures (mean, sd over seeds) |
 | `tables/q1_leakage_raw.csv` | Same experiment, one row per noise seed |
+| `tables/t_telco_*.tex`, `tables/t_cls_*.tex` | Q1 audit, numeric/categorical summary, and class-distribution LaTeX tables (`src/make_q1_audit_tables.py`) |
 | `artifacts/q1_summary.json` | Audit numbers (duplicates, blanks, consistency checks, split sizes, churn rates by segment) |
+
+![Telco class distribution](figures/fig_telco_class_distribution.png)
+![Telco missingness](figures/fig_telco_missingness.png)
+![Numeric distributions by churn](figures/fig_q1_numeric_hist.png)
+![Controlled leakage comparison](figures/fig_q1_leakage.png)
 
 **Experimental protocol**
 ![Protocol](figures/q1_protocol_diagram.png)
@@ -47,11 +53,17 @@ Data partitions used everywhere: **Telco churn** train 4,225 / validation 1,409 
 | `tables/q2_imbalance.csv` | No intervention vs class weights vs train-only oversampling vs threshold moving (FN, FP, recalls) |
 | `tables/q2_error_segments.csv` | Validation error rate, FN and FP by Contract, InternetService, tenure bin and PaymentMethod |
 | `tables/q2_error_cases.csv` | 17 misclassified validation customers (confident FN, confident FP, borderline) |
+| `tables/q2_cost_analysis.csv` (`t_q2_cost_analysis.tex`) | Illustrative OOF cost-sensitive threshold analysis (`Cost(FN)` = 3x, 5x, 10x `Cost(FP)`) |
+| `tables/q2_calibration.csv` (`t_q2_calibration.tex`) | Validation Brier score and 10-bin ECE for LR, k-NN, and Categorical NB |
 | `artifacts/q2_summary.json` | Tuned hyperparameters (read by Q4 and Q5), OOF threshold, error summary |
 
 ![Hyperparameter curves](figures/q2_hyperparameter_curves.png)
+![k-NN heatmap](figures/fig_q2_heat_knn.png)
+![Categorical NB heatmap](figures/fig_q2_heat_nb.png)
 ![Confusion matrices](figures/q2_confusion_matrices.png)
 ![ROC and PR curves](figures/q2_roc_pr.png)
+![Calibration](figures/fig_q2_calibration.png)
+![Cost curve](figures/fig_q2_cost_curve.png)
 
 | Threshold effect | Score distribution |
 |---|---|
@@ -70,12 +82,16 @@ Data partitions used everywhere: **Telco churn** train 4,225 / validation 1,409 
 | `tables/q3_coefficients.csv` | Standardised coefficients of OLS, Ridge, Lasso and a strongly regularised Lasso |
 | `tables/q3_bootstrap_coef.csv` | Bootstrap mean, sd and sign flips of the correlated size coefficients |
 | `tables/q3_top_residuals.csv` | The 8 largest absolute Random Forest residuals on validation |
+| `tables/q3_ablation.csv` (`t_q3_ablation.tex`) | 5-fold train CV ablation (`log1p(y)`, ratio features, combined) for Ridge and RF |
+| `tables/q3_spatial_cv.csv` (`t_q3_spatial_cv.tex`) | Random 5-fold KFold vs 20-region spatial block GroupKFold CV |
+| `tables/q3_final_test.csv` (`t_q3_test.tex`) | Single untouched California Housing test evaluation (n=4,128) |
 | `artifacts/q3_summary.json` | Audit numbers, VIFs, curve values, residual statistics |
 
 ![Target and correlation](figures/q3_target_and_corr.png)
 ![Complexity and learning curves](figures/q3_complexity_curves.png)
 ![Regularisation](figures/q3_regularisation.png)
 ![Residuals](figures/q3_residuals.png)
+![Spatial residual map](figures/fig_q3_residual_map.png)
 
 ---
 
@@ -91,6 +107,7 @@ Data partitions used everywhere: **Telco churn** train 4,225 / validation 1,409 
 | `tables/q4_comparison.csv` | CV / validation Macro-F1, accuracy, ROC-AUC, training time, inference time |
 | `tables/q4_importance_all.csv`, `q4_importance_top.csv` | Impurity vs permutation importance (validation) per model |
 | `tables/q4_noise_importance.csv` | Importance ranks with added pure-noise features |
+| `tables/q4_encoding_ablation.csv` (`t_q4_encoding_ablation.tex`) | Ordinal vs one-hot 5-fold train CV ablation for DT and RF |
 | `artifacts/q4_summary.json` | Tuned hyperparameters (read by Q5), curve values, grouped permutation results |
 
 ![Decision-tree complexity](figures/q4_dt_complexity.png)
@@ -113,8 +130,13 @@ Data partitions used everywhere: **Telco churn** train 4,225 / validation 1,409 
 | `artifacts/frozen_candidates.json` | **Freeze file**: timestamp, pipelines, hyperparameters, selection rule, selected model (written before any test access) |
 | `artifacts/q5_summary.json` | Timings, bootstrap details, robustness summary |
 | `tables/q5_final_test.csv` | **Single final test evaluation** of all frozen candidates |
+| `tables/q5_nadeau_bengio.csv` (`t_q5_nadeau_bengio.tex`) | Nadeau-Bengio corrected resampled t-test (5x3 CV, Holm-adjusted p-values) |
+| `tables/q5_mcda_rank_norm.csv` (`t_q5_mcda_rank_norm.tex`) | Min-max vs rank-based MCDA normalisation sensitivity check |
+| `tables/q5_posthoc_test_bootstrap.csv` (`t_q5_posthoc_test_bootstrap.tex`) | Post-hoc test paired bootstrap (B=10,000, Holm-adjusted p-values) |
 | `artifacts/q5_final_test.json` | Selected model and its test Macro-F1 bootstrap CI |
 
 ![CV variation](figures/q5_cv_boxplot.png)
 ![Robustness](figures/q5_robustness.png)
 ![Paired bootstrap](figures/q5_bootstrap.png)
+![MCDA sensitivity](figures/q5_mcda_sensitivity.png)
+![Final test comparison](figures/fig_q5_test.png)

@@ -38,6 +38,7 @@ step q4_encoding_ablation.py      logs_q4_encoding.txt
 step q5_diagnostics_extra.py      logs_q5_extra.txt
 step q5_posthoc_test.py           logs_q5_posthoc.txt
 step q3_final_test.py             logs_q3_test.txt
+step make_q1_audit_tables.py
 step make_report_tables.py
 step make_summary_tables.py
 step plot_q1_diagnostics.py
