@@ -24,11 +24,11 @@ def make_fig_q5_test() -> None:
     labels = [f"{m} ★" if s else m for m, s in zip(ft["model"], is_sel)]
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(12.2, 4.1), sharey=True,
+        1, 2, figsize=(12.2, 4.4), sharey=True,
         gridspec_kw={"width_ratios": [1.05, 1.15]},
     )
 
-    ax1.axvspan(ci_lo, ci_hi, color=ORANGE, alpha=0.14, zorder=0, label=f"LR 95% CI [{ci_lo:.3f}, {ci_hi:.3f}]")
+    ax1.axvspan(ci_lo, ci_hi, color=ORANGE, alpha=0.14, zorder=0, label=f"LR marginal 95% CI [{ci_lo:.3f}, {ci_hi:.3f}]")
     bar_colors = [ORANGE if s else BLUE for s in is_sel]
     bars = ax1.barh(y, ft["macro_f1"], height=0.58, color=bar_colors, alpha=0.92, zorder=2)
 
@@ -51,7 +51,7 @@ def make_fig_q5_test() -> None:
 
     ax1.set_xlim(0.66, 0.775)
     ax1.set_xlabel("Test Macro-F1")
-    ax1.set_title("Test Macro-F1 (all models within LR 95% CI)")
+    ax1.set_title("Test Macro-F1 (with LR marginal 95% CI)")
     ax1.grid(axis="x", alpha=0.25)
     ax1.set_axisbelow(True)
     ax1.legend(
@@ -90,14 +90,14 @@ def make_fig_q5_test() -> None:
             tick.set_color("#8C320B")
 
     fig.suptitle(
-        "Final Untouched Test Set Evaluation (n = 1,409; ★ = Pre-Registered Selected Model)",
+        "Final Untouched Test Set Evaluation (n = 1,409; ★ = Pre-Test Frozen Selected Model)",
         fontsize=11,
         fontweight="bold",
-        y=0.98,
+        y=0.96,
     )
-    fig.tight_layout(rect=[0, 0, 1, 0.93])
-    fig.savefig(FIG / "fig_q5_test.pdf", bbox_inches="tight", pad_inches=0.15)
-    fig.savefig(FIG / "fig_q5_test.png", dpi=150, bbox_inches="tight", pad_inches=0.15)
+    fig.tight_layout(rect=[0, 0, 1, 0.90])
+    fig.savefig(FIG / "fig_q5_test.pdf", bbox_inches="tight", pad_inches=0.22)
+    fig.savefig(FIG / "fig_q5_test.png", dpi=150, bbox_inches="tight", pad_inches=0.22)
     plt.close(fig)
 
 
