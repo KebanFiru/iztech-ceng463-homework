@@ -44,21 +44,21 @@ J = lambda n: json.loads((ART / f"{n}.json").read_text())
 # Q1
 a = rd("q1_audit_table").fillna("")
 tab(a[["column", "role", "dtype_raw", "missing", "unique", "note"]], "t_q1_audit",
-    colspec="lllrrp{8.2cm}", size=r"\scriptsize")
+    colspec=r"lllrr>{\raggedright\arraybackslash}p{8.2cm}", size=r"\scriptsize")
 d = rd("q1_stratified_vs_random")
 d.columns = ["setting", "sampling", "mean |dev| (pp)", "95th pct (pp)", "max (pp)"]
 tab(d, "t_q1_strat", fmt={c: "{:.3f}" for c in d.columns[2:]})
 l = rd("q1_leakage_demo")
 l = l[["setting", "procedure", "cv_roc_auc_mean", "cv_roc_auc_std", "cv_macro_f1_mean", "val_roc_auc_mean", "val_macro_f1_mean"]]
 l.columns = ["setting", "procedure", "CV AUC", "sd", "CV Macro-F1", "Val AUC", "Val Macro-F1"]
-tab(l, "t_q1_leak", fmt={c: "{:.3f}" for c in l.columns[2:]}, colspec="p{3.2cm}p{5.4cm}rrrrr", size=r"\scriptsize")
+tab(l, "t_q1_leak", fmt={c: "{:.3f}" for c in l.columns[2:]}, colspec=r">{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{5.4cm}rrrrr", size=r"\scriptsize")
 
 # Q2
 t = rd("q2_tuning_summary")
 t = t[["model", "best_params", "cv_macro_f1", "cv_macro_f1_std", "grid_size", "search_seconds"]]
 t.columns = ["model", "selected hyperparameters", "CV Macro-F1", "sd", "configs", "search (s)"]
 tab(t, "t_q2_tune", fmt={"CV Macro-F1": "{:.4f}", "sd": "{:.4f}", "search (s)": "{:.1f}", "configs": "{:.0f}"},
-    colspec="lp{5.6cm}rrrr", size=r"\scriptsize")
+    colspec=r"l>{\raggedright\arraybackslash}p{5.6cm}rrrr", size=r"\scriptsize")
 v = rd("q2_val_metrics")
 v.columns = ["model", "Accuracy", "Macro-F1", "ROC-AUC", "PR-AUC", "Recall (Churn)"]
 tab(v, "t_q2_val", fmt={c: "{:.3f}" for c in v.columns[1:]})
@@ -93,7 +93,7 @@ t = rd("q3_tuning")
 t.columns = ["model", "selected hyperparameters", "CV RMSE (USD)", "sd", "search (s)"]
 t["selected hyperparameters"] = t["selected hyperparameters"].str.replace(r"np\.float64\((.*?)\)", r"\1", regex=True)
 tab(t, "t_q3_tune", fmt={"CV RMSE (USD)": "{:,.0f}", "sd": "{:,.0f}", "search (s)": "{:.1f}"},
-    colspec="lp{5.5cm}rrr", size=r"\scriptsize")
+    colspec=r"l>{\raggedright\arraybackslash}p{5.5cm}rrr", size=r"\scriptsize")
 v = rd("q3_val_metrics")
 v.columns = ["model", "train RMSE", "val MAE", "val RMSE", "val R2"]
 tab(v, "t_q3_val", fmt={"train RMSE": "{:,.0f}", "val MAE": "{:,.0f}", "val RMSE": "{:,.0f}", "val R2": "{:.3f}"})
@@ -114,12 +114,12 @@ t = rd("q4_tuning")
 t = t[["model", "configs", "best_params", "cv_macro_f1", "cv_macro_f1_std", "cv_train_macro_f1"]]
 t.columns = ["model", "configs", "selected hyperparameters", "CV Macro-F1", "sd", "train Macro-F1"]
 tab(t, "t_q4_tune", fmt={"configs": "{:.0f}", "CV Macro-F1": "{:.4f}", "sd": "{:.4f}", "train Macro-F1": "{:.4f}"},
-    colspec="lrp{6.3cm}rrr", size=r"\scriptsize")
+    colspec=r"lr>{\raggedright\arraybackslash}p{6.3cm}rrr", size=r"\scriptsize")
 cr = rd("q4_dt_criterion")
 cr.columns = ["criterion", "best CV Macro-F1", "mean over all 256 configs", "best configuration"]
 cr["best configuration"] = cr["best configuration"].str.replace("'criterion': '[a-z_]+', ", "", regex=True)
 tab(cr, "t_q4_crit", fmt={"best CV Macro-F1": "{:.4f}", "mean over all 256 configs": "{:.4f}"},
-    colspec="lrrp{7cm}", size=r"\scriptsize")
+    colspec=r"lrr>{\raggedright\arraybackslash}p{7cm}", size=r"\scriptsize")
 lf = rd("q4_small_tree_leaves")
 tab(lf, "t_q4_leaves", fmt={"leaf": "{:.0f}", "n_train": "{:.0f}", "n_val": "{:.0f}",
                             "churn_rate": "{:.3f}", "val_churn_rate": "{:.3f}"})

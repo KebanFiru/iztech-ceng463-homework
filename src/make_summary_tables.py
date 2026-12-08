@@ -62,7 +62,7 @@ def make_q1_prep_matrix() -> None:
     write_latex_table(
         pd.DataFrame(prep_rows),
         "t_q1_prep_matrix",
-        colspec="p{2.5cm}p{2.1cm}p{2.5cm}p{4.3cm}p{3.9cm}",
+        colspec=r">{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.9cm}",
         size=r"\scriptsize",
         raw_cols={"Model family", "Categorical encoding", "Resampling / notes"},
     )
