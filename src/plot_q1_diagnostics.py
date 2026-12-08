@@ -71,11 +71,11 @@ def make_fig_q1_leakage() -> None:
     ]
     is_invalid = df["procedure"].str.startswith("INVALID").to_numpy()
     y = np.arange(len(df))
-    h = 0.34
+    h = 0.36
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(12.2, 4.4), sharey=True,
-        gridspec_kw={"width_ratios": [1.25, 1.0]},
+        1, 2, figsize=(12.4, 4.7), sharey=True,
+        gridspec_kw={"width_ratios": [1.28, 1.0]},
     )
 
     cv_colors = [RED if inv else BLUE for inv in is_invalid]
@@ -90,16 +90,25 @@ def make_fig_q1_leakage() -> None:
         hatch="//", edgecolor="white", linewidth=0.4,
     )
     ax1.axvline(0.5, color="#555555", linestyle=":", linewidth=1.1)
-    ax1.set_xlim(0.0, 1.13)
+    ax1.set_xlim(0.0, 1.15)
     ax1.set_xlabel("ROC-AUC")
     ax1.set_title("CV vs. Validation ROC-AUC")
     ax1.grid(axis="x", alpha=0.25)
     ax1.set_axisbelow(True)
 
-    for b, val in zip(bars_cv, df["cv_roc_auc_mean"]):
-        ax1.text(val + 0.012, b.get_y() + b.get_height() / 2, f"{val:.3f}", va="center", fontsize=7.6)
+    for b, val, sd in zip(bars_cv, df["cv_roc_auc_mean"], df["cv_roc_auc_std"]):
+        x_pos = val + sd + 0.015
+        ax1.text(
+            x_pos, b.get_y() + b.get_height() * 0.44, f"{val:.3f}",
+            va="center", fontsize=7.6,
+            bbox={"boxstyle": "square,pad=0.05", "fc": "white", "ec": "none", "alpha": 0.78},
+        )
     for b, val in zip(bars_val, df["val_roc_auc_mean"]):
-        ax1.text(val + 0.012, b.get_y() + b.get_height() / 2, f"{val:.3f}", va="center", fontsize=7.6, color="#333333")
+        ax1.text(
+            val + 0.015, b.get_y() + b.get_height() * 0.56, f"{val:.3f}",
+            va="center", fontsize=7.6, color="#333333",
+            bbox={"boxstyle": "square,pad=0.05", "fc": "white", "ec": "none", "alpha": 0.78},
+        )
 
     leg_handles = [
         Patch(facecolor=BLUE, label="Valid — CV AUC"),

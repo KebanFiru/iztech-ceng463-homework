@@ -24,7 +24,7 @@ def make_fig_q5_test() -> None:
     labels = [f"{m} ★" if s else m for m, s in zip(ft["model"], is_sel)]
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(12.2, 4.4), sharey=True,
+        1, 2, figsize=(12.2, 4.1), sharey=True,
         gridspec_kw={"width_ratios": [1.05, 1.15]},
     )
 
@@ -89,15 +89,9 @@ def make_fig_q5_test() -> None:
             tick.set_fontweight("bold")
             tick.set_color("#8C320B")
 
-    fig.suptitle(
-        "Final Untouched Test Set Evaluation (n = 1,409; ★ = Pre-Test Frozen Selected Model)",
-        fontsize=11,
-        fontweight="bold",
-        y=0.96,
-    )
-    fig.tight_layout(rect=[0, 0, 1, 0.90])
-    fig.savefig(FIG / "fig_q5_test.pdf", bbox_inches="tight", pad_inches=0.22)
-    fig.savefig(FIG / "fig_q5_test.png", dpi=150, bbox_inches="tight", pad_inches=0.22)
+    fig.tight_layout()
+    fig.savefig(FIG / "fig_q5_test.pdf", bbox_inches="tight", pad_inches=0.18)
+    fig.savefig(FIG / "fig_q5_test.png", dpi=150, bbox_inches="tight", pad_inches=0.18)
     plt.close(fig)
 
 
