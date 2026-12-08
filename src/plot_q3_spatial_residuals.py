@@ -113,12 +113,6 @@ def make_fig_q3_residual_map() -> None:
                 bbox={"boxstyle": "round,pad=0.15", "fc": "white", "ec": "none", "alpha": 0.72},
             )
 
-    fig.suptitle(
-        f"California Housing Validation Split (n = {len(y_val):,}): Spatial Price Distribution and RF Residuals",
-        fontsize=11,
-        fontweight="bold",
-        y=0.99,
-    )
     fig.tight_layout()
     save_fig(fig, "fig_q3_residual_map")
     plt.close(fig)
