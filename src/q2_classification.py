@@ -130,8 +130,9 @@ plt.close(fig)
 # hyperparameter sensitivity plots
 fig, axes = plt.subplots(1, 3, figsize=(14, 3.6))
 r = cv_tables["Logistic Regression"].copy()
-for cw, g in r.groupby(r["class_weight"].astype(str)):
-    g = g.sort_values("C")
+r["class_weight"] = r["class_weight"].fillna("None").astype(str)
+for cw in ["None", "balanced"]:
+    g = r[r["class_weight"] == cw].sort_values("C")
     axes[0].errorbar(g["C"].astype(float), g["mean_test_f1_macro"], yerr=g["std_test_f1_macro"],
                      marker="o", capsize=3, label=f"class_weight={cw}")
 axes[0].set_xscale("log")

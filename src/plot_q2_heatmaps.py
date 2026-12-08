@@ -1,4 +1,6 @@
-"""Question 2 2D hyperparameter heatmaps generated strictly from saved CV grids:
+"""Question 2 hyperparameter visualisations generated strictly from saved CV grids:
+- q2_hyperparameter_curves: 1D CV Macro-F1 curves for LR (both class_weight settings),
+  Categorical NB, and k-NN.
 - fig_q2_heat_knn: k-NN CV Macro-F1 (n_neighbors vs. weights/p).
 - fig_q2_heat_nb: Categorical NB CV Macro-F1 (n_bins vs. alpha).
 """
@@ -116,13 +118,66 @@ def make_fig_q2_heat_nb(best_params: dict) -> None:
     plt.close(fig)
 
 
+def make_fig_q2_hyperparameter_curves() -> None:
+    """Regenerate q2_hyperparameter_curves strictly from saved Q2 grid CSVs,
+    normalising NaN class_weight to 'None' so both LR series are plotted."""
+    fig, axes = plt.subplots(1, 3, figsize=(14, 3.6))
+
+    r_lr = pd.read_csv(TAB / "q2_grid_logistic_regression.csv")
+    r_lr["class_weight"] = r_lr["class_weight"].fillna("None").astype(str)
+    for cw in ["None", "balanced"]:
+        g = r_lr[r_lr["class_weight"] == cw].sort_values("C")
+        axes[0].errorbar(
+            g["C"].astype(float),
+            g["mean_test_f1_macro"],
+            yerr=g["std_test_f1_macro"],
+            marker="o",
+            capsize=3,
+            label=f"class_weight={cw}",
+        )
+    axes[0].set_xscale("log")
+    axes[0].set(xlabel="C (inverse regularisation)", ylabel="CV Macro-F1", title="Logistic Regression")
+    axes[0].grid(alpha=0.25)
+    axes[0].legend(fontsize=8, loc="lower right")
+
+    r_nb = pd.read_csv(TAB / "q2_grid_categorical_nb.csv")
+    for nb, g in r_nb.groupby("n_bins"):
+        g = g.sort_values("alpha")
+        axes[1].plot(g["alpha"].astype(float), g["mean_test_f1_macro"], marker="o", label=f"n_bins={nb}")
+    axes[1].set_xscale("log")
+    axes[1].set(xlabel="alpha (Laplace smoothing)", title="Categorical NB")
+    axes[1].grid(alpha=0.25)
+    axes[1].legend(fontsize=8)
+
+    r_knn = pd.read_csv(TAB / "q2_grid_knn.csv")
+    for (w, pp), g in r_knn.groupby(["weights", "p"]):
+        g = g.sort_values("n_neighbors")
+        axes[2].plot(g["n_neighbors"].astype(int), g["mean_test_f1_macro"], marker="o", label=f"{w}, p={pp}")
+        if (w, pp) == ("uniform", 2):
+            axes[2].plot(
+                g["n_neighbors"].astype(int),
+                g["mean_train_f1_macro"],
+                ls="--",
+                color="grey",
+                label="train (uniform, p=2)",
+            )
+    axes[2].set(xlabel="k (n_neighbors)", title="k-NN")
+    axes[2].grid(alpha=0.25)
+    axes[2].legend(fontsize=7)
+
+    fig.tight_layout()
+    save_fig(fig, "q2_hyperparameter_curves")
+    plt.close(fig)
+
+
 def main() -> None:
     set_seed(SEED)
     apply_plot_style()
     best_params = load_json("q2_summary")["best_params"]
+    make_fig_q2_hyperparameter_curves()
     make_fig_q2_heat_knn(best_params)
     make_fig_q2_heat_nb(best_params)
-    print("Q2 hyperparameter heatmaps written.")
+    print("Q2 hyperparameter curves and heatmaps written.")
 
 
 if __name__ == "__main__":
