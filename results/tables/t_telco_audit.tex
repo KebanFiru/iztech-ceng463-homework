@@ -1,0 +1,28 @@
+\scriptsize
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.1cm}lrrr>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.7cm}}
+\toprule
+column & type & unique & missing & missing (\%) & range / mode & audit note \\
+\midrule
+customerID & identifier & 7043 & 0 & 0.00 & unique per customer & Unique customer identifier; exclude from predictors. \\
+gender & categorical & 2 & 0 & 0.00 & Male (3555; 50.5\%) &  \\
+SeniorCitizen & categorical & 2 & 0 & 0.00 & 0 (5901; 83.8\%) & Binary 0/1 attribute; treat as categorical. \\
+Partner & categorical & 2 & 0 & 0.00 & No (3641; 51.7\%) &  \\
+Dependents & categorical & 2 & 0 & 0.00 & No (4933; 70.0\%) &  \\
+tenure & numeric & 73 & 0 & 0.00 & [0, 72] & 11 customers have tenure 0. \\
+PhoneService & categorical & 2 & 0 & 0.00 & Yes (6361; 90.3\%) &  \\
+MultipleLines & categorical & 3 & 0 & 0.00 & No (3390; 48.1\%) & ``No phone service'' overlaps PhoneService = No. \\
+InternetService & categorical & 3 & 0 & 0.00 & Fiber optic (3096; 44.0\%) &  \\
+OnlineSecurity & categorical & 3 & 0 & 0.00 & No (3498; 49.7\%) & ``No internet service'' overlaps InternetService = No. \\
+OnlineBackup & categorical & 3 & 0 & 0.00 & No (3088; 43.8\%) & ``No internet service'' overlaps InternetService = No. \\
+DeviceProtection & categorical & 3 & 0 & 0.00 & No (3095; 43.9\%) & ``No internet service'' overlaps InternetService = No. \\
+TechSupport & categorical & 3 & 0 & 0.00 & No (3473; 49.3\%) & ``No internet service'' overlaps InternetService = No. \\
+StreamingTV & categorical & 3 & 0 & 0.00 & No (2810; 39.9\%) & ``No internet service'' overlaps InternetService = No. \\
+StreamingMovies & categorical & 3 & 0 & 0.00 & No (2785; 39.5\%) & ``No internet service'' overlaps InternetService = No. \\
+Contract & categorical & 3 & 0 & 0.00 & Month-to-month (3875; 55.0\%) & Strong churn predictor; retained as nominal. \\
+PaperlessBilling & categorical & 2 & 0 & 0.00 & Yes (4171; 59.2\%) &  \\
+PaymentMethod & categorical & 4 & 0 & 0.00 & Electronic check (2365; 33.6\%) &  \\
+MonthlyCharges & numeric & 1585 & 0 & 0.00 & [18.25, 118.75] &  \\
+TotalCharges & numeric & 6530 & 11 & 0.16 & [18.8, 8684.8] & 11 blank values; all correspond to tenure = 0. \\
+Churn & target & 2 & 0 & 0.00 & No (5174; 73.5\%) & Binary target; Yes means customer churned. \\
+\bottomrule
+\end{tabular}
