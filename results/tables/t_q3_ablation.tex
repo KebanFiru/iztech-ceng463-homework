@@ -1,0 +1,11 @@
+\scriptsize
+\begin{tabular}{lrrrrr}
+\toprule
+Setting & Ridge RMSE & Ridge sd & RF RMSE & RF sd & RF delta vs base \\
+\midrule
+Baseline (raw target, 8 num) & 69,341 & 1,283 & 49,904 & 803 & +0 \\
+log1p(y) target (expm1 RMSE) & 86,934 & 4,462 & 50,919 & 665 & +1,015 \\
+Ratio features (+3 domain ratios) & 69,348 & 1,595 & 50,385 & 993 & +481 \\
+Combined (log1p(y) + ratios) & 88,185 & 4,036 & 51,074 & 965 & +1,170 \\
+\bottomrule
+\end{tabular}

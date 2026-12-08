@@ -1,0 +1,11 @@
+\scriptsize
+\begin{tabular}{llrrrr}
+\toprule
+Model & CV scheme & RMSE mean & RMSE sd & R2 mean & R2 sd \\
+\midrule
+Ridge & Random 5-fold KFold & 69,341 & 1,283 & 0.642 & 0.015 \\
+Ridge & Spatial block 5-fold (20 regions) & 73,247 & 9,118 & 0.528 & 0.134 \\
+Random Forest & Random 5-fold KFold & 49,904 & 803 & 0.815 & 0.010 \\
+Random Forest & Spatial block 5-fold (20 regions) & 73,434 & 8,622 & 0.515 & 0.175 \\
+\bottomrule
+\end{tabular}
