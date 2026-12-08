@@ -1,4 +1,4 @@
-"""Question 4 encoding ablation (D11) on Telco TRAINING 5-fold stratified CV:
+"""Question 4 encoding ablation on Telco TRAINING 5-fold stratified CV:
 compares ordinal vs. one-hot categorical encoding for tuned Decision Tree and
 Random Forest using identical hyperparameters and folds (seed 463).
 """
@@ -87,7 +87,7 @@ def main() -> None:
         colspec="lrrrrr",
         size=r"\footnotesize",
     )
-    print("D11 Encoding ablation:\n", df_enc.to_string(index=False))
+    print("Q4 Encoding ablation:\n", df_enc.to_string(index=False))
 
 
 if __name__ == "__main__":

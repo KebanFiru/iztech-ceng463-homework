@@ -1,7 +1,7 @@
 """Question 2 extra diagnostics (train/validation only; test set is never loaded):
-- D7: Illustrative cost-sensitive threshold analysis on OOF training predictions
+- Illustrative cost-sensitive threshold analysis on OOF training predictions
   and validation outcomes (Cost(FN) = {3, 5, 10} x Cost(FP)).
-- D8: Probability calibration (Brier score, 10-bin uniform ECE, reliability
+- Probability calibration (Brier score, 10-bin uniform ECE, reliability
   diagram) on validation for tuned LR, k-NN, and Categorical NB.
 """
 from __future__ import annotations
@@ -113,7 +113,7 @@ def run_cost_analysis(X_train, y_train, X_val, y_val, q2_params: dict) -> None:
         colspec="lrrrrrrrr",
         size=r"\scriptsize",
     )
-    print("D7 Cost analysis:\n", df_cost.to_string(index=False))
+    print("Cost analysis:\n", df_cost.to_string(index=False))
 
     fig, ax = plt.subplots(figsize=(7.6, 4.0))
     colors = {3: BLUE, 5: ORANGE, 10: GREEN}
@@ -175,7 +175,7 @@ def run_calibration_analysis(X_train, y_train, X_val, y_val, q2_params: dict) ->
         colspec="lrrrr",
         size=r"\footnotesize",
     )
-    print("D8 Calibration:\n", df_cal.to_string(index=False))
+    print("Calibration:\n", df_cal.to_string(index=False))
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.1))
     palette = {"Logistic Regression": BLUE, "k-NN": ORANGE, "Categorical NB": GREEN}

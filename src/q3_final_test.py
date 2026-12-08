@@ -1,4 +1,4 @@
-"""Question 3 single untouched final evaluation (D15) on the California Housing
+"""Question 3 single untouched final evaluation on the California Housing
 test partition (n=4,128). Refits the exact CV-selected Q3 pipelines from
 src/q3_regression.py without modifying any hyperparameters.
 """
@@ -105,7 +105,7 @@ def main() -> None:
         colspec="lrrrr",
         size=r"\footnotesize",
     )
-    print("D15 California Housing untouched test results (n=4,128):\n", df_test.to_string(index=False))
+    print("California Housing untouched test results (n=4,128):\n", df_test.to_string(index=False))
 
 
 if __name__ == "__main__":

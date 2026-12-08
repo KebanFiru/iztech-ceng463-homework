@@ -1,4 +1,4 @@
-"""Question 5 post-hoc test-set paired bootstrap (D14):
+"""Question 5 post-hoc test-set paired bootstrap:
 Post-hoc, computed after the freeze; does NOT modify frozen_candidates.json or
 the selected model. Evaluates paired bootstrap (B=10,000, seed 463) of LR vs.
 each of the 6 other frozen candidates on Test Macro-F1 with Holm-Bonferroni
@@ -97,7 +97,7 @@ def main() -> None:
         colspec="lrrrrr",
         size=r"\scriptsize",
     )
-    print("D14 Post-hoc test paired bootstrap (B=10,000):\n", df_post.to_string(index=False))
+    print("Post-hoc test paired bootstrap (B=10,000):\n", df_post.to_string(index=False))
 
 
 if __name__ == "__main__":

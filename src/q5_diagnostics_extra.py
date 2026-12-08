@@ -1,8 +1,8 @@
 """Question 5 extra statistical and sensitivity checks (training CV & saved MCDA only):
-- D12: Nadeau-Bengio (2003) corrected resampled t-test over 5x3 repeated
+- Nadeau-Bengio (2003) corrected resampled t-test over 5x3 repeated
   stratified CV folds (J=15, n_val/n_train = 1/4, df=14) with Holm-Bonferroni
   adjusted p-values comparing LR against all 6 remaining candidates.
-- D13: Rank-based MCDA normalisation sensitivity check on saved q5_mcda.csv.
+- Rank-based MCDA normalisation sensitivity check on saved q5_mcda.csv.
 """
 from __future__ import annotations
 
@@ -94,7 +94,7 @@ def run_nadeau_bengio() -> None:
         colspec="lrrrrrr",
         size=r"\scriptsize",
     )
-    print("D12 Nadeau-Bengio corrected t-test:\n", df_nb.to_string(index=False))
+    print("Nadeau-Bengio corrected t-test:\n", df_nb.to_string(index=False))
 
 
 def run_rank_mcda_check() -> None:
@@ -153,7 +153,7 @@ def run_rank_mcda_check() -> None:
         colspec="lrrrrr",
         size=r"\footnotesize",
     )
-    print("D13 Rank-based MCDA check:\n", out.to_string(index=False))
+    print("Rank-based MCDA check:\n", out.to_string(index=False))
 
 
 def main() -> None:

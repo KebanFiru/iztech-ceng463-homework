@@ -1,7 +1,7 @@
 """Question 3 diagnostic follow-up on California Housing TRAINING partition only:
-- D9: 5-fold CV ablation testing log1p(target), domain ratio features, and both
+- 5-fold CV ablation testing log1p(target), domain ratio features, and both
   for tuned Ridge and Random Forest.
-- D10: Spatial Block 5-fold CV (20 KMeans spatial regions + GroupKFold) vs.
+- Spatial Block 5-fold CV (20 KMeans spatial regions + GroupKFold) vs.
   Random 5-fold KFold CV to quantify spatial autocorrelation optimism.
 """
 from __future__ import annotations
@@ -104,7 +104,7 @@ def main() -> None:
     cv_rand = KFold(5, shuffle=True, random_state=SEED)
     scoring = {"rmse": "neg_root_mean_squared_error", "r2": "r2"}
 
-    # --- D9: Feature / Target Transform Ablation on Train 5-fold CV ---
+    # --- Feature / Target Transform Ablation on Train 5-fold CV ---
     settings = [
         ("Baseline (raw target, 8 num)", False, False),
         ("log1p(y) target (expm1 RMSE)", False, True),
@@ -159,9 +159,9 @@ def main() -> None:
         colspec="lrrrrr",
         size=r"\scriptsize",
     )
-    print("D9 Ablation:\n", df_abl.to_string(index=False))
+    print("Q3 Ablation:\n", df_abl.to_string(index=False))
 
-    # --- D10: Spatial Block CV (20 KMeans regions + GroupKFold) ---
+    # --- Spatial Block CV (20 KMeans regions + GroupKFold) ---
     kmeans = KMeans(n_clusters=20, random_state=SEED, n_init=10)
     groups = kmeans.fit_predict(X_train[["latitude", "longitude"]])
     gkf = GroupKFold(n_splits=5)
@@ -207,7 +207,7 @@ def main() -> None:
         colspec="llrrrr",
         size=r"\scriptsize",
     )
-    print("D10 Spatial Block CV:\n", df_sp.to_string(index=False))
+    print("Q3 Spatial Block CV:\n", df_sp.to_string(index=False))
 
 
 if __name__ == "__main__":
